@@ -1,0 +1,27 @@
+import dados from "../models/dados.js";
+const { animais } = dados;
+
+const getALLAnimais = (req,res)=>{
+    let resultado = animais;
+
+    res.status(200).json({
+        total:resultado.length,
+        data:resultado
+    })
+}
+ 
+const getIDanimais =(req,res) =>{
+    const id = parseInt(req.params.id);
+
+    const animal=animais.find(b => b.id === id);
+
+    if (animal){
+        res.status(200).json(animal);
+    }else{
+        res.status(404).json ({
+            mensagen:"animal não encontrado"
+        })
+    }
+}
+
+export {getALLAnimais,getIDanimais};
